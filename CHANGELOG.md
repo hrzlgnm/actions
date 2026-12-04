@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.16.0](https://github.com/hrzlgnm/actions/compare/v2.15.0...v2.16.0) (2026-12-04)
+
+
+### Features
+
+* add reusable gpg-setup composite action ([#293](https://github.com/hrzlgnm/actions/issues/293)) ([8707528](https://github.com/hrzlgnm/actions/commit/87075285d6dc24b30b80c87abb6c7854f98c1243))
+
+
+### Dependencies
+
+* update crate-ci/typos action to v1.53.0 ([#294](https://github.com/hrzlgnm/actions/issues/294)) ([e6b9555](https://github.com/hrzlgnm/actions/commit/e6b955595a244f07437f30f8368c5d49330e5456))
+* update koalaman/shellcheck to v0.12.0 ([#297](https://github.com/hrzlgnm/actions/issues/297)) ([972e1ef](https://github.com/hrzlgnm/actions/commit/972e1efc9ce94d74b07061dea5e5293cd093ace2))
+* update mvdan/sh to v3.15.0 ([#299](https://github.com/hrzlgnm/actions/issues/299)) ([53eab14](https://github.com/hrzlgnm/actions/commit/53eab14c901743f0d4f31b3aaf812d09fd76bff6))
+
+
+### Documentation
+
+* point gpg-setup example at v2.16.0 ([#300](https://github.com/hrzlgnm/actions/issues/300)) ([60d55c8](https://github.com/hrzlgnm/actions/commit/60d55c823cdc96e89016774d45e381e07419c8d2))
+
 ## [2.15.0](https://github.com/hrzlgnm/actions/compare/v2.14.13...v2.15.0) (2026-11-18)
 
 
