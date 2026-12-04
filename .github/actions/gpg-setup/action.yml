@@ -1,0 +1,41 @@
+# Copyright 2026 hrzlgnm
+# SPDX-License-Identifier: MIT
+
+name: Setup GPG signing key
+description: Import a GPG private or public key into a fresh GNUPGHOME.
+
+inputs:
+  key:
+    description: Armored GPG key (private or public) to import.
+    required: true
+  passphrase:
+    description: Optional passphrase for a private key.
+    required: false
+    default: ""
+
+outputs:
+  gnupghome:
+    description: Path to the GNUPGHOME used.
+    value: ${{ steps.import.outputs.gnupghome }}
+
+runs:
+  using: composite
+  steps:
+    - id: import
+      shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+        PASSPHRASE: ${{ inputs.passphrase }}
+      run: |
+        set -euo pipefail
+        GNUPGHOME="${RUNNER_TEMP}/gpg-setup.$$"
+        mkdir -p "$GNUPGHOME"
+        chmod 700 "$GNUPGHOME"
+        export GNUPGHOME
+        if [[ -n "${PASSPHRASE:-}" ]]; then
+          printf '%s\n' "$KEY" | gpg --batch --pinentry-mode loopback --passphrase "$PASSPHRASE" --import
+        else
+          printf '%s\n' "$KEY" | gpg --batch --import
+        fi
+        echo "gnupghome=$GNUPGHOME" >> "$GITHUB_OUTPUT"
+        echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
