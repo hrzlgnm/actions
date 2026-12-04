@@ -55,7 +55,7 @@ jobs:
             # per arch follow: neither upstream publishes a checksum file,
             # so when bumping a version refresh them from the release
             # digests or the install fails closed below.
-            SHELLCHECK_VERSION="v0.11.0"
+            SHELLCHECK_VERSION="v0.12.0"
             SHFMT_VERSION="v3.14.1"
             ARCH="$(uname -m)"
             case "$ARCH" in
