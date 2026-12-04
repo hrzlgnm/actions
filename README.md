@@ -209,7 +209,7 @@ Composite action that imports an armored GPG key into an isolated
 
 ```yml
     - name: Import signing key
-      uses: hrzlgnm/actions/.github/actions/gpg-setup@v2.15.0
+      uses: hrzlgnm/actions/.github/actions/gpg-setup@v2.16.0
       with:
         key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
         passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}
