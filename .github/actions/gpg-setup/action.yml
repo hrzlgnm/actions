@@ -28,9 +28,15 @@ runs:
         PASSPHRASE: ${{ inputs.passphrase }}
       run: |
         set -euo pipefail
-        GNUPGHOME="$(mktemp -d)"
+        GNUPGHOME="${RUNNER_TEMP}/gpg-setup.$$"
+        mkdir -p "$GNUPGHOME"
         chmod 700 "$GNUPGHOME"
         export GNUPGHOME
-        printf '%s\n' "$KEY" | gpg --batch --import
+        trap 'rm -rf "$GNUPGHOME"' EXIT
+        if [[ -n "${PASSPHRASE:-}" ]]; then
+          printf '%s\n' "$KEY" | gpg --batch --pinentry-mode loopback --passphrase "$PASSPHRASE" --import
+        else
+          printf '%s\n' "$KEY" | gpg --batch --import
+        fi
         echo "gnupghome=$GNUPGHOME" >> "$GITHUB_OUTPUT"
         echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"

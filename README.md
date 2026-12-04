@@ -199,3 +199,26 @@ Runs `namcap` and `makepkg --verifysource` (retrying) for a generated
 | --- | --- | --- |
 | `workdir` | yes | — |
 
+
+## GPG setup
+
+Composite action that imports an armored GPG key into an isolated
+`GNUPGHOME` for signing or verification steps.
+
+### Quick Start
+
+```yml
+    - name: Import signing key
+      uses: hrzlgnm/actions/.github/actions/gpg-setup@v2.15.0
+      with:
+        key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
+        passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}
+```
+
+| Input | Required | Default |
+| --- | --- | --- |
+| `key` | yes | — |
+| `passphrase` | no | `''` |
+
+The imported key's home is exposed as `GNUPGHOME` and the `gnupghome`
+output for later steps.
