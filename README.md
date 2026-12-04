@@ -221,4 +221,7 @@ Composite action that imports an armored GPG key into an isolated
 | `passphrase` | no | `''` |
 
 The imported key's home is exposed as `GNUPGHOME` and the `gnupghome`
-output for later steps.
+output for later steps. The home lives under `RUNNER_TEMP` and is cleaned
+up by the runner after the job. Callers that sign with a protected key
+must pass the passphrase to their own signing command (e.g.
+`--pinentry-mode loopback --passphrase`).
