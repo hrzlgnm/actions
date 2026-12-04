@@ -76,7 +76,7 @@ test_mixed_scan_saves_only_pinned() {
     done
     body="${UNKNOWN_LINE##* }"
     grep -qF "$body" "$known_hosts" && fail "unpinned key recorded in known_hosts"
-    echo "$output" | grep -q "ignoring" || fail "expected ignoring warning for unpinned key"
+    grep -q "ignoring" <<<"$output" || fail "expected ignoring warning for unpinned key"
     grep -q "UpdateHostKeys no" "$TEST_HOME/.ssh/config" || fail "ssh config lacks UpdateHostKeys no"
     echo "PASS: mixed scan saves only pinned keys"
 }
@@ -99,7 +99,7 @@ test_unknown_only_scan_fails_untouched() {
     set -e
     [ "$status" -ne 0 ] || fail "unknown-only scan unexpectedly succeeded"
     cmp -s "$known_hosts" "$known_hosts.before" || fail "known_hosts changed on failure"
-    echo "$output" | grep -q "no verifiable host keys" || fail "expected no-verifiable-keys error"
+    grep -q "no verifiable host keys" <<<"$output" || fail "expected no-verifiable-keys error"
     echo "PASS: unknown-only scan fails without touching known_hosts"
 }
 
