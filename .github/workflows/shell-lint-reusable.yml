@@ -56,7 +56,7 @@ jobs:
             # so when bumping a version refresh them from the release
             # digests or the install fails closed below.
             SHELLCHECK_VERSION="v0.12.0"
-            SHFMT_VERSION="v3.14.1"
+            SHFMT_VERSION="v3.15.0"
             ARCH="$(uname -m)"
             case "$ARCH" in
                 x86_64 | amd64)
