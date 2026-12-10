@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.16.1](https://github.com/hrzlgnm/actions/compare/v2.16.0...v2.16.1) (2026-12-10)
+
+
+### Dependencies
+
+* update googleapis/release-please-action digest to 21a2b05 ([#301](https://github.com/hrzlgnm/actions/issues/301)) ([67dee63](https://github.com/hrzlgnm/actions/commit/67dee63ad92482919ed285b0848458611c65bc89))
+* update googleapis/release-please-action digest to 668c1de ([#303](https://github.com/hrzlgnm/actions/issues/303)) ([210972e](https://github.com/hrzlgnm/actions/commit/210972e487151ff30acf91d30d65c4f1cc2c6627))
+
 ## [2.16.0](https://github.com/hrzlgnm/actions/compare/v2.15.0...v2.16.0) (2026-12-04)
 
 
