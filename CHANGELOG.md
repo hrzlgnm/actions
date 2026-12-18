@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.16.1](https://github.com/hrzlgnm/actions/compare/v2.16.0...v2.16.1) (2026-12-18)
+
+
+### Dependencies
+
+* update googleapis/release-please-action digest to 21a2b05 ([#301](https://github.com/hrzlgnm/actions/issues/301)) ([67dee63](https://github.com/hrzlgnm/actions/commit/67dee63ad92482919ed285b0848458611c65bc89))
+* update googleapis/release-please-action digest to 27f1e90 ([#307](https://github.com/hrzlgnm/actions/issues/307)) ([c35fefd](https://github.com/hrzlgnm/actions/commit/c35fefd3de7c4d16e14e7db7611c590b3d3476bd))
+* update googleapis/release-please-action digest to 551209b ([#304](https://github.com/hrzlgnm/actions/issues/304)) ([d48689e](https://github.com/hrzlgnm/actions/commit/d48689ee338d0da3b4631b3eaa4403efe3a15303))
+* update googleapis/release-please-action digest to 668c1de ([#303](https://github.com/hrzlgnm/actions/issues/303)) ([210972e](https://github.com/hrzlgnm/actions/commit/210972e487151ff30acf91d30d65c4f1cc2c6627))
+
+
+### Continuous Integration
+
+* add PR title check workflow ([#306](https://github.com/hrzlgnm/actions/issues/306)) ([f717f91](https://github.com/hrzlgnm/actions/commit/f717f911d0d01229b5ffc426dbf5f8d316f23654))
+* key the PR concurrency group on the base commit too ([#305](https://github.com/hrzlgnm/actions/issues/305)) ([c5d08cd](https://github.com/hrzlgnm/actions/commit/c5d08cdc9544da0357f215e178a85f546b6105ef))
+
 ## [2.16.0](https://github.com/hrzlgnm/actions/compare/v2.15.0...v2.16.0) (2026-12-04)
 
 
