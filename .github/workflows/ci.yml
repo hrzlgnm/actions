@@ -38,6 +38,7 @@ jobs:
     outputs:
       branch: ${{ steps.branch.outputs.branch }}
       workflows: ${{ steps.filter.outputs.lint }}
+      docker: ${{ steps.filter.outputs.docker }}
     steps:
       - name: 🔄 Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -49,6 +50,8 @@ jobs:
           filters: |
             workflows:
               - '.github/workflows/*.yml'
+            docker:
+              - '.github/docker/**'
 
       - name: Output branch name
         id: branch
@@ -63,6 +66,24 @@ jobs:
 
   actionlint:
     uses: ./.github/workflows/actionlint-reusable.yml
+
+  docker:
+    name: "🐳"
+    needs:
+      - changes
+    # Fork and Dependabot PRs get a read-only GITHUB_TOKEN and cannot push to GHCR.
+    if: >-
+      needs.changes.outputs.docker == 'true' &&
+      (github.event_name != 'pull_request' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.actor != 'dependabot[bot]'))
+    permissions:
+      contents: read # needed to checkout code for docker build
+      packages: write # needed to push to GHCR
+      pull-requests: read # needed by paths-filter to list PR files
+    uses: ./.github/workflows/docker-reusable.yml
+    with:
+      branch: ${{ needs.changes.outputs.branch }}
 
   shell-lint:
     needs: [actionlint]
@@ -98,6 +119,7 @@ jobs:
     runs-on: ubuntu-slim
     needs:
       - actionlint
+      - docker
       - shell-lint
       - shell-test
       - typos
