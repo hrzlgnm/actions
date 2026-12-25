@@ -75,6 +75,7 @@ jobs:
     permissions:
       contents: read # needed to checkout code for docker build
       packages: write # needed to push to GHCR
+      pull-requests: read # needed by paths-filter to list PR files
     uses: ./.github/workflows/docker-reusable.yml
     with:
       branch: ${{ needs.changes.outputs.branch }}
