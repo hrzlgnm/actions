@@ -62,4 +62,5 @@ The installers end up in `src-tauri/target/release/bundle/`.
 > No manual push is needed: the `docker` job in `.github/workflows/ci.yml`
 > calls `.github/workflows/docker-reusable.yml`, which builds and pushes this
 > context whenever its `Dockerfile` changes on `main` (or as `:dev` on other
-> branches). Renovate updates the pinned base-image digest.
+> branches), and on every scheduled or manually triggered CI run. Renovate
+> updates the pinned base-image digest.

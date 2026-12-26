@@ -58,10 +58,11 @@ job that runs inside it:
 
 Images are published for `linux/amd64` only.
 
-`v1` and `latest` are moving tags. An image is rebuilt and pushed only when
-its `Dockerfile` changes on `main`, which also happens when Renovate updates
-the pinned digest of its base image. To pin an exact build, reference the
-image by digest:
+`v1` and `latest` are moving tags. An image is rebuilt and pushed when its
+`Dockerfile` changes on `main`, as it does when Renovate updates the pinned
+digest of its base image. Every scheduled or manually triggered CI run
+rebuilds all images as well. To pin an exact build, reference the image by
+digest:
 
     $ docker buildx imagetools inspect ghcr.io/hrzlgnm/tauri-builder-ubuntu:v1
 

@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Checkout ran as root; makepkg needs a directory the runner user can write to.
       - run: chown -R runner "$GITHUB_WORKSPACE/packaging"
-      - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.0
+      - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.1
         with:
           workdir: ${{ github.workspace }}/packaging
 ```
@@ -64,4 +64,5 @@ The lint step fails when `namcap` reports a warning or an error.
 > No manual push is needed: the `docker` job in `.github/workflows/ci.yml`
 > calls `.github/workflows/docker-reusable.yml`, which builds and pushes this
 > context whenever its `Dockerfile` changes on `main` (or as `:dev` on other
-> branches). Renovate updates the pinned base-image digest.
+> branches), and on every scheduled or manually triggered CI run. Renovate
+> updates the pinned base-image digest.
