@@ -43,11 +43,15 @@ jobs:
       image: ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Checkout ran as root; makepkg needs a directory the runner user can write to.
+      - run: chown -R runner "$GITHUB_WORKSPACE/packaging"
       - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.0
         with:
           workdir: ${{ github.workspace }}/packaging
 ```
 
+The `chown` step is needed because the job runs as `root`, so `actions/checkout`
+leaves the checkout owned by `root`, while the lint action runs as `runner`.
 The lint step fails when `namcap` reports a warning or an error.
 
 ## Build locally
