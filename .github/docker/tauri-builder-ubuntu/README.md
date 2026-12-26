@@ -29,8 +29,10 @@ The package is public, so no registry credentials are needed:
 ## Use in a workflow
 
 Run the job in the image, add the missing toolchain, and build. The example
-assumes a project scaffolded with `create-tauri-app`, which provides the
-`tauri` script and the Tauri CLI as an npm dev dependency:
+assumes an npm project such as one scaffolded with `create-tauri-app`, which
+provides the `tauri` script and the Tauri CLI as an npm dev dependency. `npm
+ci` needs a committed `package-lock.json`; a fresh scaffold does not include
+one, so run `npm install` once locally and commit the lockfile:
 
 ```yml
 jobs:
