@@ -37,6 +37,37 @@ jobs:
 | `exclude` | `""` | Glob patterns (one per line, git pathspec glob syntax) of tracked files to skip, e.g. generated files |
 | `runs-on` | `ubuntu-slim` | Runner label |
 
+## Docker images
+
+Besides workflows, this repository publishes Docker images to
+`ghcr.io/hrzlgnm`. They are public, so pulling them needs no registry
+credentials. Each image has a README with the tooling it ships and an example
+job that runs inside it:
+
+| Image | Purpose | README |
+| --- | --- | --- |
+| `ghcr.io/hrzlgnm/tauri-builder-ubuntu` | Ubuntu build environment with the system libraries a Tauri app needs | [tauri-builder-ubuntu](.github/docker/tauri-builder-ubuntu/README.md) |
+| `ghcr.io/hrzlgnm/tauri-builder-arch-aur` | Arch Linux environment with the AUR lint and packaging tooling | [tauri-builder-arch-aur](.github/docker/tauri-builder-arch-aur/README.md) |
+
+### Tags
+
+| Branch | Tags |
+| --- | --- |
+| `main` | `v1`, `latest` |
+| any other branch | `dev`, `dev-latest` |
+
+Images are published for `linux/amd64` only.
+
+`v1` and `latest` are moving tags. An image is rebuilt and pushed when its
+`Dockerfile` changes on `main`, as it does when Renovate updates the pinned
+digest of its base image. Every scheduled or manually triggered CI run
+rebuilds all images as well. To pin an exact build, reference the image by
+digest:
+
+    $ docker buildx imagetools inspect ghcr.io/hrzlgnm/tauri-builder-ubuntu:v1
+
+    $ docker pull ghcr.io/hrzlgnm/tauri-builder-ubuntu:v1@sha256:<digest>
+
 ## Build and push docker images
 
 ### Quick Start
@@ -190,7 +221,7 @@ Runs `namcap` and `makepkg --verifysource` (retrying) for a generated
 `PKGBUILD`. A leading `~` in the directory is expanded.
 
 ```yml
-    - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.0
+    - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.1
       with:
         workdir: ~/lint
 ```
