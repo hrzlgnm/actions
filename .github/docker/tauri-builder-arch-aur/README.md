@@ -5,8 +5,23 @@ projects via `hrzlgnm/actions`.
 
 - Image: `ghcr.io/hrzlgnm/tauri-builder-arch-aur`
 - Base: `archlinux:base-devel` (digest pinned in the `Dockerfile`)
-- Includes the AUR lint and packaging tooling and a `runner` user with
-  passwordless sudo
+- Runs as `root` unless a step switches user
+
+Tags and digest pinning are documented in the
+[root README](../../../README.md#docker-images).
+
+## Included tooling
+
+- AUR lint and packaging: `makepkg`, `namcap`
+- Build: `cargo`, `rust`, `nodejs`, `pnpm`, `cargo-auditable`, `patchelf`
+- Tauri system libraries: `gtk3`, `webkit2gtk-4.1`, `libayatana-appindicator`,
+  `librsvg`, `gdk-pixbuf2`
+- Utilities: `git`, `github-cli`, `jq`, `openssh`, `sudo`
+
+Not included: `npm` and the Tauri CLI.
+
+A `runner` user with passwordless sudo exists for steps that must not run as
+`root`, such as `makepkg`, which refuses to run as `root`.
 
 ## Pull
 
@@ -14,16 +29,26 @@ The package is public, so no registry credentials are needed:
 
     $ docker pull ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1
 
-Pin a digest in CI for reproducible builds:
+## Use in a workflow
 
-    ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1@sha256:<digest>
+Run the job in the image and lint a `PKGBUILD` with the
+[`aur-makepkg-lint`](../../../README.md#lint-generated-pkgbuild) action, which
+runs `namcap` and `makepkg --verifysource` as the `runner` user:
 
-## Tags
+```yml
+jobs:
+  lint-pkgbuild:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.0
+        with:
+          workdir: ${{ github.workspace }}/packaging
+```
 
-| Branch | Tags |
-| --- | --- |
-| `main` | `v1`, `latest` |
-| any other branch | `dev`, `dev-latest` |
+The lint step fails when `namcap` reports a warning or an error.
 
 ## Build locally
 
