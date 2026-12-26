@@ -5,7 +5,7 @@ name: Lint generated PKGBUILD
 description: Run namcap and verify sources for a generated PKGBUILD (retrying)
 
 # Consumers pin this action directly, e.g.
-#   uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@<sha> # v2.13.0
+#   uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@<sha> # v2.13.1
 
 inputs:
   workdir:

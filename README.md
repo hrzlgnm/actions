@@ -190,7 +190,7 @@ Runs `namcap` and `makepkg --verifysource` (retrying) for a generated
 `PKGBUILD`. A leading `~` in the directory is expanded.
 
 ```yml
-    - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.0
+    - uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@v2.13.1
       with:
         workdir: ~/lint
 ```
