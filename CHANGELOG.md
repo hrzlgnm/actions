@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.1](https://github.com/hrzlgnm/actions/compare/v2.17.0...v2.17.1) (2027-01-02)
+
+
+### Dependencies
+
+* update archlinux:base-devel docker digest to b24d40a ([#312](https://github.com/hrzlgnm/actions/issues/312)) ([79cb154](https://github.com/hrzlgnm/actions/commit/79cb1541b74119db8662207654503e92db525f21))
+* update crate-ci/typos action to v1.54.0 ([#314](https://github.com/hrzlgnm/actions/issues/314)) ([8915606](https://github.com/hrzlgnm/actions/commit/8915606311adec5bb3451385a4c4559b704ce422))
+* update crate-ci/typos action to v1.54.1 ([#315](https://github.com/hrzlgnm/actions/issues/315)) ([335ce67](https://github.com/hrzlgnm/actions/commit/335ce6748c77528692ed4ff6deed292e2f9f4b31))
+
 ## [2.17.0](https://github.com/hrzlgnm/actions/compare/v2.16.0...v2.17.0) (2026-12-26)
 
 
